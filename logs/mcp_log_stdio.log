@@ -1,0 +1,48 @@
+2026-09-11 15:50:11,189 [INFO] httpx2: HTTP Request: GET https://pypi.org/pypi/fastmcp/json "HTTP/1.1 200 OK"
+2026-09-11 15:50:11,205 [INFO] fastmcp.server.mixins.transport: Starting MCP server 'Unit Converter (STDIO)' with transport 'stdio'
+2026-09-11 15:51:57,294 [INFO] fastmcp.server.mixins.transport: Starting MCP server 'Unit Converter (STDIO)' with transport 'stdio'
+2026-09-11 15:51:57,337 [DEBUG] fastmcp.server.mixins.mcp_operations: [Unit Converter (STDIO)] Handler called: list_resources
+2026-09-11 15:51:57,428 [DEBUG] fastmcp.server.mixins.mcp_operations: [Unit Converter (STDIO)] Handler called: list_tools
+2026-09-11 15:51:57,429 [DEBUG] fastmcp.server.mixins.mcp_operations: [Unit Converter (STDIO)] Handler called: list_prompts
+2026-09-11 15:51:57,429 [DEBUG] fastmcp.server.mixins.mcp_operations: [Unit Converter (STDIO)] Handler called: list_resource_templates
+2026-09-11 15:52:05,915 [DEBUG] fastmcp.server.mixins.mcp_operations: [Unit Converter (STDIO)] Handler called: call_tool celsius_to_fahrenheit with {'celsius': 5}
+2026-09-11 15:52:14,690 [DEBUG] fastmcp.server.mixins.mcp_operations: [Unit Converter (STDIO)] Handler called: get_prompt explain_conversion with {}
+2026-09-11 15:52:17,659 [DEBUG] fastmcp.server.mixins.mcp_operations: [Unit Converter (STDIO)] Handler called: read_resource resource://unit_reference
+2026-09-11 15:53:33,336 [INFO] fastmcp.server.mixins.transport: Starting MCP server 'Unit Converter (STDIO)' with transport 'stdio'
+2026-09-11 15:53:33,380 [DEBUG] fastmcp.server.mixins.mcp_operations: [Unit Converter (STDIO)] Handler called: list_resources
+2026-09-11 15:53:33,473 [DEBUG] fastmcp.server.mixins.mcp_operations: [Unit Converter (STDIO)] Handler called: list_tools
+2026-09-11 15:53:33,474 [DEBUG] fastmcp.server.mixins.mcp_operations: [Unit Converter (STDIO)] Handler called: list_prompts
+2026-09-11 15:53:33,475 [DEBUG] fastmcp.server.mixins.mcp_operations: [Unit Converter (STDIO)] Handler called: list_resource_templates
+2026-09-11 15:59:18,703 [INFO] fastmcp.server.mixins.transport: Starting MCP server 'Unit Converter (STDIO)' with transport 'stdio'
+2026-09-11 15:59:18,750 [DEBUG] fastmcp.server.mixins.mcp_operations: [Unit Converter (STDIO)] Handler called: list_resources
+2026-09-11 15:59:18,842 [DEBUG] fastmcp.server.mixins.mcp_operations: [Unit Converter (STDIO)] Handler called: list_tools
+2026-09-11 15:59:18,842 [DEBUG] fastmcp.server.mixins.mcp_operations: [Unit Converter (STDIO)] Handler called: list_prompts
+2026-09-11 15:59:18,843 [DEBUG] fastmcp.server.mixins.mcp_operations: [Unit Converter (STDIO)] Handler called: list_resource_templates
+2026-09-11 15:59:30,380 [DEBUG] fastmcp.server.mixins.mcp_operations: [Unit Converter (STDIO)] Handler called: call_tool celsius_to_fahrenheit with {'celsius': 5}
+2026-09-11 16:00:57,132 [INFO] fastmcp.server.mixins.transport: Starting MCP server 'Unit Converter (STDIO)' with transport 'stdio'
+2026-09-11 16:00:57,172 [DEBUG] fastmcp.server.mixins.mcp_operations: [Unit Converter (STDIO)] Handler called: list_resources
+2026-09-11 16:00:57,265 [DEBUG] fastmcp.server.mixins.mcp_operations: [Unit Converter (STDIO)] Handler called: list_tools
+2026-09-11 16:00:57,266 [DEBUG] fastmcp.server.mixins.mcp_operations: [Unit Converter (STDIO)] Handler called: list_prompts
+2026-09-11 16:00:57,266 [DEBUG] fastmcp.server.mixins.mcp_operations: [Unit Converter (STDIO)] Handler called: list_resource_templates
+2026-09-11 16:01:05,035 [DEBUG] fastmcp.server.mixins.mcp_operations: [Unit Converter (STDIO)] Handler called: call_tool miles_to_kilometers with {'miles': 5}
+2026-09-11 16:05:27,095 [INFO] __main__: STDIO logging configured
+2026-09-11 16:05:27,095 [INFO] __main__: Log file: /Users/robbozinoz/Downloads/mcp_session7_example/logs/mcp_log_stdio.log
+2026-09-11 16:05:27,097 [DEBUG] __main__: Registering MCP tool: celsius_to_fahrenheit
+2026-09-11 16:05:27,115 [DEBUG] __main__: Registering MCP tool: fahrenheit_to_celsius
+2026-09-11 16:05:27,117 [DEBUG] __main__: Registering MCP tool: kilometers_to_miles
+2026-09-11 16:05:27,119 [DEBUG] __main__: Registering MCP tool: miles_to_kilometers
+2026-09-11 16:05:27,120 [DEBUG] __main__: Registering MCP resource: resource://unit_reference (application/json)
+2026-09-11 16:05:27,121 [DEBUG] __main__: Registering MCP resource: resource://troubleshooting_guide (text/plain)
+2026-09-11 16:05:27,121 [DEBUG] __main__: Registering MCP prompt: explain_conversion
+2026-09-11 16:05:27,121 [DEBUG] __main__: Registering MCP prompt: api_usage
+2026-09-11 16:05:27,121 [INFO] __main__: Starting Unit Converter MCP server using STDIO
+2026-09-11 16:05:27,121 [INFO] __main__: Registered 4 tools, 2 resources and 2 prompts
+2026-09-11 16:05:27,137 [INFO] fastmcp.server.mixins.transport: Starting MCP server 'Unit Converter (STDIO)' with transport 'stdio'
+2026-09-11 16:05:27,185 [DEBUG] fastmcp.server.mixins.mcp_operations: [Unit Converter (STDIO)] Handler called: list_resources
+2026-09-11 16:05:27,272 [DEBUG] fastmcp.server.mixins.mcp_operations: [Unit Converter (STDIO)] Handler called: list_tools
+2026-09-11 16:05:27,273 [DEBUG] fastmcp.server.mixins.mcp_operations: [Unit Converter (STDIO)] Handler called: list_prompts
+2026-09-11 16:05:27,274 [DEBUG] fastmcp.server.mixins.mcp_operations: [Unit Converter (STDIO)] Handler called: list_resource_templates
+2026-09-11 16:05:55,559 [DEBUG] fastmcp.server.mixins.mcp_operations: [Unit Converter (STDIO)] Handler called: call_tool miles_to_kilometers with {'miles': 10}
+2026-09-11 16:06:27,518 [DEBUG] fastmcp.server.mixins.mcp_operations: [Unit Converter (STDIO)] Handler called: get_prompt explain_conversion with {}
+2026-09-11 16:06:30,514 [DEBUG] fastmcp.server.mixins.mcp_operations: [Unit Converter (STDIO)] Handler called: read_resource resource://unit_reference
+2026-09-11 16:06:30,516 [INFO] __main__: Resource requested: resource://unit_reference

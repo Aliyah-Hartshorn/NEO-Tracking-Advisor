@@ -1,0 +1,20 @@
+{
+  "uri": "space://asteroids/hazardous",
+  "mimeType": "text/plain",
+  "data": {
+    "date": "2026-12-05",
+    "count": 1,
+    "asteroids": [
+      {
+        "id": "0000001",
+        "name": "(Example) 2026 AA1",
+        "close_approach_date": "2026-12-05",
+        "potentially_hazardous": true,
+        "miss_distance_km": "1480000.5"
+      }
+    ],
+    "source": "NASA NeoWs",
+    "note": "The potentially hazardous classification does not mean an asteroid is predicted to impact Earth."
+  },
+  "_note": "Generated with sample asteroid data (NASA API not reachable at generation time)."
+}

@@ -1,0 +1,9 @@
+{
+  "asteroid_id": "99942",
+  "asteroid_name": "99942 Apophis",
+  "impact_risk_found": true,
+  "impact_probability": "Example value - verify against live Sentry data",
+  "potential_impacts": "Example value",
+  "impact_energy_mt": "Example value",
+  "source": "NASA/JPL CNEOS Sentry"
+}

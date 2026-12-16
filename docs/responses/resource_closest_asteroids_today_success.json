@@ -1,0 +1,26 @@
+{
+  "uri": "space://asteroids/closest-today",
+  "mimeType": "text/plain",
+  "data": {
+    "date": "2026-12-05",
+    "count": 2,
+    "asteroids": [
+      {
+        "id": "0000001",
+        "name": "(Example) 2026 AA1",
+        "close_approach_date": "2026-12-05",
+        "potentially_hazardous": true,
+        "miss_distance_km": "1480000.5"
+      },
+      {
+        "id": "0000002",
+        "name": "(Example) 2026 BB2",
+        "close_approach_date": "2026-12-05",
+        "potentially_hazardous": false,
+        "miss_distance_km": "5230000.1"
+      }
+    ],
+    "source": "NASA NeoWs"
+  },
+  "_note": "Generated with sample asteroid data (NASA API not reachable at generation time)."
+}

@@ -1,0 +1,5 @@
+{
+  "error": "invalid_date_range",
+  "message": "Dates must use YYYY-MM-DD format.",
+  "example": "2026-11-16 to 2026-11-17"
+}

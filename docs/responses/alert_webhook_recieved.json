@@ -1,0 +1,10 @@
+{
+  "status": "received",
+  "alert": {
+    "asteroid_id": "example-asteroid-id",
+    "message": "Example asteroid alert",
+    "potentially_hazardous": true,
+    "miss_distance_km": 750000
+  },
+  "message": "Alert payload received. No external notification was sent by this endpoint."
+}

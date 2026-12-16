@@ -1,0 +1,181 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "NEO Tracking & Threat Advisor",
+    "description": "REST API and MCP server for asteroid close-approach and impact-risk information.",
+    "version": "1.0.0"
+  },
+  "paths": {
+    "/health": {
+      "get": {
+        "summary": "Health",
+        "description": "Check whether the service is running.",
+        "operationId": "health_health_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/threats/current": {
+      "get": {
+        "tags": [
+          "asteroid-rest-api"
+        ],
+        "summary": "Get Current Threats",
+        "description": "Return asteroid close-approach information for the current date.",
+        "operationId": "get_current_threats_api_threats_current_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": true,
+                  "type": "object",
+                  "title": "Response Get Current Threats Api Threats Current Get"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/webhook/alert": {
+      "post": {
+        "tags": [
+          "asteroid-rest-api"
+        ],
+        "summary": "Receive Alert",
+        "description": "Receive and acknowledge an asteroid alert.",
+        "operationId": "receive_alert_api_webhook_alert_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AlertPayload"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": true,
+                  "type": "object",
+                  "title": "Response Receive Alert Api Webhook Alert Post"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "AlertPayload": {
+        "properties": {
+          "asteroid_id": {
+            "type": "string",
+            "title": "Asteroid Id"
+          },
+          "message": {
+            "type": "string",
+            "title": "Message"
+          },
+          "potentially_hazardous": {
+            "type": "boolean",
+            "title": "Potentially Hazardous"
+          },
+          "miss_distance_km": {
+            "type": "number",
+            "title": "Miss Distance Km"
+          }
+        },
+        "type": "object",
+        "required": [
+          "asteroid_id",
+          "message",
+          "potentially_hazardous",
+          "miss_distance_km"
+        ],
+        "title": "AlertPayload",
+        "description": "Asteroid alert information sent to the webhook."
+      },
+      "HTTPValidationError": {
+        "properties": {
+          "detail": {
+            "items": {
+              "$ref": "#/components/schemas/ValidationError"
+            },
+            "type": "array",
+            "title": "Detail"
+          }
+        },
+        "type": "object",
+        "title": "HTTPValidationError"
+      },
+      "ValidationError": {
+        "properties": {
+          "loc": {
+            "items": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "integer"
+                }
+              ]
+            },
+            "type": "array",
+            "title": "Location"
+          },
+          "msg": {
+            "type": "string",
+            "title": "Message"
+          },
+          "type": {
+            "type": "string",
+            "title": "Error Type"
+          },
+          "input": {
+            "title": "Input"
+          },
+          "ctx": {
+            "type": "object",
+            "title": "Context"
+          }
+        },
+        "type": "object",
+        "required": [
+          "loc",
+          "msg",
+          "type"
+        ],
+        "title": "ValidationError"
+      }
+    }
+  }
+}

@@ -1,0 +1,268 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "NEO Tracking & Threat Advisor - Gemini API",
+    "description": "Calls an asteroid MCP tool and asks Gemini to explain its result.",
+    "version": "1.0.0"
+  },
+  "paths": {
+    "/": {
+      "get": {
+        "summary": "Root",
+        "description": "Display basic application information.",
+        "operationId": "root__get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": {
+                    "type": "string"
+                  },
+                  "type": "object",
+                  "title": "Response Root  Get"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/health": {
+      "get": {
+        "summary": "Health",
+        "description": "Check whether the application is running.",
+        "operationId": "health_health_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": {
+                    "type": "string"
+                  },
+                  "type": "object",
+                  "title": "Response Health Health Get"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/prompt-explain": {
+      "post": {
+        "summary": "Prompt Explain",
+        "description": "Run the astronomy MCP prompt template and explain it with Gemini.\n\nThis HTTP endpoint uses the same prompt function registered with MCP.\nMCP Inspector remains the place to test the prompt over MCP transport.",
+        "operationId": "prompt_explain_prompt_explain_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PromptExplainRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": true,
+                  "type": "object",
+                  "title": "Response Prompt Explain Prompt Explain Post"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/explain": {
+      "post": {
+        "summary": "Explain",
+        "description": "Execute an MCP tool and explain its results using Gemini.",
+        "operationId": "explain_explain_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ExplainRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": true,
+                  "type": "object",
+                  "title": "Response Explain Explain Post"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "ExplainRequest": {
+        "properties": {
+          "question": {
+            "type": "string",
+            "title": "Question",
+            "examples": [
+              "Which asteroids are passing closest to Earth?"
+            ]
+          },
+          "tool_name": {
+            "type": "string",
+            "title": "Tool Name",
+            "examples": [
+              "check_asteroid_hazard"
+            ]
+          },
+          "tool_arguments": {
+            "additionalProperties": true,
+            "type": "object",
+            "title": "Tool Arguments",
+            "examples": [
+              {
+                "date_range": "2026-11-18"
+              }
+            ]
+          }
+        },
+        "type": "object",
+        "required": [
+          "question",
+          "tool_name",
+          "tool_arguments"
+        ],
+        "title": "ExplainRequest",
+        "description": "Request body for the /explain endpoint."
+      },
+      "HTTPValidationError": {
+        "properties": {
+          "detail": {
+            "items": {
+              "$ref": "#/components/schemas/ValidationError"
+            },
+            "type": "array",
+            "title": "Detail"
+          }
+        },
+        "type": "object",
+        "title": "HTTPValidationError"
+      },
+      "PromptExplainRequest": {
+        "properties": {
+          "prompt_name": {
+            "type": "string",
+            "title": "Prompt Name",
+            "examples": [
+              "astronomy_enthusiast_summary"
+            ]
+          },
+          "question": {
+            "type": "string",
+            "title": "Question",
+            "examples": [
+              "Explain these asteroid observations in beginner-friendly language."
+            ]
+          },
+          "prompt_arguments": {
+            "additionalProperties": true,
+            "type": "object",
+            "title": "Prompt Arguments",
+            "examples": [
+              {
+                "asteroid_data": "Example asteroid data...",
+                "detail_level": "beginner-friendly"
+              }
+            ]
+          }
+        },
+        "type": "object",
+        "required": [
+          "prompt_name",
+          "question",
+          "prompt_arguments"
+        ],
+        "title": "PromptExplainRequest",
+        "description": "Request body for the /prompt-explain endpoint."
+      },
+      "ValidationError": {
+        "properties": {
+          "loc": {
+            "items": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "integer"
+                }
+              ]
+            },
+            "type": "array",
+            "title": "Location"
+          },
+          "msg": {
+            "type": "string",
+            "title": "Message"
+          },
+          "type": {
+            "type": "string",
+            "title": "Error Type"
+          },
+          "input": {
+            "title": "Input"
+          },
+          "ctx": {
+            "type": "object",
+            "title": "Context"
+          }
+        },
+        "type": "object",
+        "required": [
+          "loc",
+          "msg",
+          "type"
+        ],
+        "title": "ValidationError"
+      }
+    }
+  }
+}

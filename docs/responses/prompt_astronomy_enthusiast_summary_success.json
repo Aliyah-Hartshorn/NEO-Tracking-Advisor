@@ -1,0 +1,17 @@
+{
+  "prompt": "astronomy_enthusiast_summary",
+  "arguments": {
+    "asteroid_data": "(Example) 2026 BB2 - close approach 2026-12-05, miss distance 5,230,000 km, potentially hazardous: false.",
+    "detail_level": "beginner-friendly"
+  },
+  "description": "Explain asteroid close approaches in accessible language for astronomy enthusiasts.",
+  "messages": [
+    {
+      "role": "user",
+      "content": {
+        "type": "text",
+        "text": "You are an astronomy educator.\n\nWrite a beginner-friendly summary of the asteroid data below.\n\nExplain:\n- Which asteroids are approaching Earth.\n- When the close approaches are expected to occur.\n- What miss distance means.\n- What the potentially hazardous classification means.\n- Why a close approach does not automatically mean a collision.\n\nUse plain language, define technical terms, and avoid sensational\nclaims. Do not invent values or imply that an impact is predicted\nunless the supplied data establishes that fact.\n\nIf an impact probability is unavailable, clearly state that no\npublished probability was supplied in the provided data.\n\nAsteroid data:\n(Example) 2026 BB2 - close approach 2026-12-05, miss distance 5,230,000 km, potentially hazardous: false."
+      }
+    }
+  ]
+}

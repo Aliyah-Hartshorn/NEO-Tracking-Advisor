@@ -1,0 +1,17 @@
+{
+  "prompt": "planetary_defense_advisory",
+  "arguments": {
+    "asteroid_data": "(Example) 2026 AA1 - close approach 2026-12-05, miss distance 1,480,000 km, potentially hazardous: true. No Sentry record supplied.",
+    "audience": "planetary defense team"
+  },
+  "description": "Create a structured planetary-defense advisory from supplied asteroid data.",
+  "messages": [
+    {
+      "role": "user",
+      "content": {
+        "type": "text",
+        "text": "You are assisting with a planetary-defense information report.\n\nAudience: planetary defense team\n\nReview the asteroid data supplied below and prepare a clear,\nevidence-based advisory.\n\nInclude:\n1. A short executive summary.\n2. Asteroid names or identifiers.\n3. Reported close-approach dates and miss distances.\n4. Whether NASA classifies each object as potentially hazardous.\n5. Any uncertainty or missing information.\n6. Recommended monitoring or verification steps.\n\nImportant:\n- Do not claim an impact is certain unless the supplied evidence\n  explicitly supports that conclusion.\n- Do not invent impact probabilities.\n- Distinguish a potentially hazardous classification from a\n  confirmed prediction of an Earth impact.\n- State that the information should be checked against official\n  NASA and NASA/JPL sources.\n- If an impact probability is unavailable, clearly state that no\n  published probability was supplied in the provided data.\n\nAsteroid data:\n(Example) 2026 AA1 - close approach 2026-12-05, miss distance 1,480,000 km, potentially hazardous: true. No Sentry record supplied."
+      }
+    }
+  ]
+}

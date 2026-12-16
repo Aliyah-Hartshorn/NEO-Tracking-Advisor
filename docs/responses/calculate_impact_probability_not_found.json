@@ -1,0 +1,6 @@
+{
+  "asteroid_id": "999999",
+  "impact_risk_found": false,
+  "message": "No matching Sentry record was returned. This does not establish zero impact probability.",
+  "source": "NASA/JPL CNEOS Sentry"
+}
