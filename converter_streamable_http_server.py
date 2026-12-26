@@ -1,3 +1,4 @@
+
 """HTTP server for the NEO Tracking & Threat Advisor."""
 
 import logging
@@ -63,7 +64,7 @@ app = FastAPI(
         "REST API and MCP server for asteroid "
         "close-approach and impact-risk information."
     ),
-    version="1.0.0"
+    version="2.0.0"
 )
 
 
