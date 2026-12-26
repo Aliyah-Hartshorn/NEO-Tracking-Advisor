@@ -187,3 +187,44 @@ TOOL_DEFINITIONS = [
         "function": calculate_impact_probability
     }
 ]
+
+# Version 2 tools. The original two tools above remain unchanged.
+from utils.asteroid_service import (
+    get_asteroid_details as _get_asteroid_details,
+    get_monitoring_status as _get_monitoring_status,
+    get_upcoming_approaches as _get_upcoming_approaches,
+)
+
+
+def get_asteroid_details(asteroid_id: str) -> dict[str, Any]:
+    """Retrieve the full NASA NeoWs record for one asteroid ID."""
+    return _get_asteroid_details(asteroid_id)
+
+
+def get_upcoming_approaches(days: int = 7) -> dict[str, Any]:
+    """Retrieve NASA NeoWs close approaches over the next one to seven days."""
+    return _get_upcoming_approaches(days)
+
+
+def get_monitoring_status() -> dict[str, Any]:
+    """Summarise today's asteroid monitoring data for the application."""
+    return _get_monitoring_status()
+
+
+TOOL_DEFINITIONS.extend([
+    {
+        "name": "get_asteroid_details",
+        "description": "Retrieve the full NASA NeoWs record for one asteroid ID.",
+        "function": get_asteroid_details,
+    },
+    {
+        "name": "get_upcoming_approaches",
+        "description": "Retrieve asteroid close approaches over the next one to seven days.",
+        "function": get_upcoming_approaches,
+    },
+    {
+        "name": "get_monitoring_status",
+        "description": "Summarise today's NASA NeoWs data into an application monitoring status.",
+        "function": get_monitoring_status,
+    },
+])

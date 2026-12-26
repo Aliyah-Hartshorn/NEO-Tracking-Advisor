@@ -86,3 +86,83 @@ def receive_alert(alert: AlertPayload) -> dict[str, Any]:
             "was sent by this endpoint."
         ),
     }
+
+# Version 2 REST endpoints. Existing routes above are retained.
+from datetime import timedelta
+from utils.asteroid_service import (
+    get_approaches as _get_approaches,
+    get_asteroid_details as _get_asteroid_details,
+    get_monitoring_status as _get_monitoring_status,
+    get_upcoming_approaches as _get_upcoming_approaches,
+)
+
+
+@router.get("/asteroids/closest")
+def get_closest_asteroids() -> dict[str, Any]:
+    """Return today's approaches ordered by miss distance."""
+    today = date.today()
+    try:
+        result = _get_approaches(today, today)
+    except (RuntimeError, ValueError) as exc:
+        raise HTTPException(status_code=502, detail=str(exc)) from exc
+    return result
+
+
+@router.get("/asteroids/hazardous")
+def get_hazardous_asteroids() -> dict[str, Any]:
+    """Return today's asteroids flagged as potentially hazardous by NeoWs."""
+    try:
+        result = _get_upcoming_approaches(1)
+    except RuntimeError as exc:
+        raise HTTPException(status_code=502, detail=str(exc)) from exc
+    hazardous = [item for item in result["asteroids"] if item.get("potentially_hazardous")]
+    return {
+        "start_date": result["start_date"],
+        "end_date": result["end_date"],
+        "count": len(hazardous),
+        "asteroids": hazardous,
+        "source": result["source"],
+        "note": "Potentially hazardous classification does not mean an impact is predicted.",
+    }
+
+
+@router.get("/asteroids/{asteroid_id}")
+def asteroid_details(asteroid_id: str) -> dict[str, Any]:
+    """Return the full NASA NeoWs record for one asteroid."""
+    try:
+        return _get_asteroid_details(asteroid_id)
+    except ValueError as exc:
+        raise HTTPException(status_code=422, detail=str(exc)) from exc
+    except RuntimeError as exc:
+        raise HTTPException(status_code=502, detail=str(exc)) from exc
+
+
+@router.get("/monitoring/status")
+def monitoring_status() -> dict[str, Any]:
+    """Return the application's monitoring summary for today."""
+    try:
+        return _get_monitoring_status()
+    except RuntimeError as exc:
+        raise HTTPException(status_code=502, detail=str(exc)) from exc
+
+
+@router.get("/device/status")
+def device_status() -> dict[str, Any]:
+    """Return data the Raspberry Pi client can use to select a display state."""
+    try:
+        monitoring = _get_monitoring_status()
+    except RuntimeError as exc:
+        raise HTTPException(status_code=502, detail=str(exc)) from exc
+    display_states = {
+        "normal": {"colour": "green", "message": "MONITORING NORMAL"},
+        "attention": {"colour": "yellow", "message": "CHECK ASTEROID DATA"},
+    }
+    display = display_states.get(monitoring["status"], {
+        "colour": "blue", "message": "STATUS UNAVAILABLE"
+    })
+    return {
+        "device": "raspberry-pi-glowbit-client",
+        "monitoring": monitoring,
+        "display": display,
+        "display_status_is_application_defined": True,
+    }
