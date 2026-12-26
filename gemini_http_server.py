@@ -7,7 +7,7 @@ from dotenv import load_dotenv
 from fastapi import FastAPI, HTTPException
 from pydantic import BaseModel, Field
 
-from mcp_prompts.converter_prompts import astronomy_enthusiast_summary
+from mcp_prompts.converter_prompts import PROMPT_DEFINITIONS
 
 from simulated_gemini_client import (
     GEMINI_API_KEY,
@@ -28,7 +28,7 @@ app = FastAPI(
         "Calls an asteroid MCP tool and asks Gemini "
         "to explain its result."
     ),
-    version="1.0.0",
+    version="2.0.0",
 )
 
 
@@ -155,65 +155,50 @@ async def health() -> dict[str, str]:
 
 @app.post("/prompt-explain")
 async def prompt_explain(body: PromptExplainRequest) -> dict[str, Any]:
-    """Run the astronomy MCP prompt template and explain it with Gemini.
+    """Run a registered project prompt and explain it with Gemini.
 
-    This HTTP endpoint uses the same prompt function registered with MCP.
-    MCP Inspector remains the place to test the prompt over MCP transport.
+    This HTTP endpoint mirrors the prompt templates registered with MCP.
+    MCP Inspector remains the place to test prompts over MCP transport.
     """
-
-    if body.prompt_name != "astronomy_enthusiast_summary":
+    prompt_functions = {
+        item["name"]: item["function"] for item in PROMPT_DEFINITIONS
+    }
+    prompt_function = prompt_functions.get(body.prompt_name)
+    if prompt_function is None:
         raise HTTPException(
             status_code=422,
-            detail="Unsupported prompt_name. Use astronomy_enthusiast_summary."
+            detail=("Unsupported prompt_name. Available prompts: "
+                    + ", ".join(sorted(prompt_functions)))
         )
 
-    asteroid_data = body.prompt_arguments.get("asteroid_data")
-    detail_level = body.prompt_arguments.get(
-        "detail_level", "beginner-friendly"
-    )
-
-    if not isinstance(asteroid_data, str) or not asteroid_data.strip():
+    try:
+        prompt_text = prompt_function(**body.prompt_arguments)
+    except TypeError as exc:
         raise HTTPException(
             status_code=422,
-            detail="prompt_arguments.asteroid_data must be a non-empty string."
-        )
-
-    if not isinstance(detail_level, str) or not detail_level.strip():
-        raise HTTPException(
-            status_code=422,
-            detail="prompt_arguments.detail_level must be a non-empty string."
-        )
+            detail=f"Invalid prompt_arguments for {body.prompt_name}: {exc}"
+        ) from exc
+    except (ValueError, KeyError) as exc:
+        raise HTTPException(status_code=422, detail=str(exc)) from exc
 
     try:
         api_key = require_env(
             GEMINI_API_KEY or os.getenv("GEMINI_API_KEY"),
             "GEMINI_API_KEY"
         )
-
-        prompt_text = astronomy_enthusiast_summary(
-            asteroid_data=asteroid_data.strip(),
-            detail_level=detail_level.strip()
-        )
-
         explanation = generate_gemini_explanation(
             api_key=api_key,
-            prompt=(
-                f"User question: {body.question}\\n\\n"
-                f"{prompt_text}"
-            ),
+            prompt=f"User question: {body.question}\n\n{prompt_text}",
             model=os.getenv("GEMINI_MODEL", GEMINI_MODEL)
         )
-
         return {
             "prompt_name": body.prompt_name,
             "question": body.question,
             "prompt_arguments": body.prompt_arguments,
-            "explanation": explanation
+            "explanation": explanation,
         }
-
     except HTTPException:
         raise
-
     except Exception as exc:
         raise HTTPException(
             status_code=502,

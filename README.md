@@ -618,3 +618,108 @@ By using NASA NeoWs and NASA/JPL CNEOS Sentry, the application can retrieve aste
 The MCP tools, resources and prompts provide different ways for users and compatible AI clients to access and understand the information, while the REST API makes selected functionality available through standard HTTP requests.
 
 The project demonstrates the use of external APIs, Python development, MCP server implementation, REST API development, JSON data handling, configuration management and error handling.
+---
+
+# Version 2 additions
+
+Version 2 extends the existing application without removing the original MCP
+primitives or REST endpoints. The additions below are implemented in this
+repository; physical GlowBit output still requires the correct driver adapter
+for the exact Matrix hardware revision.
+
+## Version 2 REST endpoints
+
+| Method and path | Purpose |
+|---|---|
+| `GET /api/asteroids/closest` | Today's approaches ordered by miss distance. |
+| `GET /api/asteroids/hazardous` | Today's NeoWs objects flagged as potentially hazardous. |
+| `GET /api/asteroids/{asteroid_id}` | Full NeoWs record for one asteroid. |
+| `GET /api/monitoring/status` | Application-defined summary of today's monitoring data. |
+| `GET /api/device/status` | Compact status payload for the Raspberry Pi client. |
+
+A `potentially_hazardous` flag is NASA's classification and is not a prediction
+that an impact will occur. The application's `normal` and `attention` display
+states are presentation labels, not official NASA risk categories.
+
+## Version 2 MCP additions
+
+### Tools
+
+- `get_asteroid_details(asteroid_id)` – retrieves one asteroid's NeoWs record.
+- `get_upcoming_approaches(days=7)` – retrieves approaches for one to seven days.
+- `get_monitoring_status()` – returns the application's daily monitoring summary.
+
+### Resources
+
+- `space://asteroids/upcoming` – next seven days of close approaches.
+- `space://asteroids/monitoring-status` – current application monitoring summary.
+
+### Prompts
+
+- `raspberry_pi_status_summary` – prepares a short factual message for an LED display.
+- `daily_asteroid_report` – prepares a daily report from supplied asteroid data.
+
+The original two tools, two resources and two prompts remain registered.
+
+## Raspberry Pi client
+
+The Pi client is in `raspberry_pi/neo_glowbit_client.py`. It reads the REST API's
+`/api/device/status` endpoint and can run in console mode before the LED matrix
+is installed. It uses a five-minute polling interval by default.
+
+Run in console mode:
+
+```bash
+python -m raspberry_pi.neo_glowbit_client --api-url http://127.0.0.1:8000
+```
+
+For a deployed REST API, replace the URL:
+
+```bash
+python -m raspberry_pi.neo_glowbit_client --api-url https://YOUR-MCP-SERVICE.onrender.com
+```
+
+The `--hardware` option is intentionally not ready until
+`raspberry_pi/glowbit_adapter.py` is configured against the installed Pimoroni
+GlowBit library and the exact Matrix revision. Do not use that option yet.
+
+## Version 2 configuration
+
+Copy `.env.example` to `.env` and replace the Gemini key with your own key.
+Never commit `.env` or publish API keys. The example file is safe to commit
+because it contains placeholders only.
+
+## Version 2 tests
+
+Install the project requirements and pytest, then run:
+
+```bash
+python -m pip install -r requirements.txt pytest
+python -m pytest -q
+```
+
+The included tests cover offline data normalization and Raspberry Pi message
+formatting. They do not replace live NASA API, Gemini, Render, MCP Inspector or
+physical GlowBit hardware tests.
+
+## Suggested Version 2 test sequence
+
+1. Start the Streamable HTTP service and confirm `/health` and `/docs`.
+2. Test the original and new MCP tools, resources and prompts in MCP Inspector.
+3. Test each Version 2 REST endpoint in `/docs` or with `curl`.
+4. Start the Gemini service and test `/explain` with each supported tool.
+5. Run the Raspberry Pi client in console mode against the local REST API.
+6. Configure and test the GlowBit driver only after the hardware is available.
+7. Deploy the MCP/REST service before deploying the Gemini service; update
+   `MCP_SERVER_URL` to the deployed MCP endpoint.
+
+## Version 2 limitations
+
+- The status summary is based on a live NeoWs request when called; it is not a
+  continuously running background monitor or a stored history.
+- The webhook still acknowledges receipt only; it does not send email, SMS or
+  other external notifications.
+- The Raspberry Pi client currently has a console fallback. The exact GlowBit
+  adapter has not been verified against connected hardware.
+- Sentry impact-risk data remains a separate lookup and is not inferred from
+  NeoWs close-approach or potentially-hazardous fields.

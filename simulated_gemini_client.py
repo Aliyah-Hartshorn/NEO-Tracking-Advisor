@@ -22,6 +22,9 @@ MCP_SERVER_URL = os.getenv(
 ASTEROID_TOOLS = {
     "check_asteroid_hazard",
     "calculate_impact_probability",
+    "get_asteroid_details",
+    "get_upcoming_approaches",
+    "get_monitoring_status",
 }
 
 
@@ -53,18 +56,25 @@ def validate_tool_request(
             "tool_arguments must be a JSON object."
         )
 
-    argument_name = (
-        "date_range"
-        if tool_name == "check_asteroid_hazard"
-        else "asteroid_id"
-    )
-
-    value = arguments.get(argument_name)
-
-    if not isinstance(value, str) or not value.strip():
-        raise ValueError(
-            f"{argument_name} must be a non-empty string."
-        )
+    if tool_name == "check_asteroid_hazard":
+        value = arguments.get("date_range")
+        if not isinstance(value, str) or not value.strip():
+            raise ValueError("date_range must be a non-empty string.")
+    elif tool_name == "calculate_impact_probability":
+        value = arguments.get("asteroid_id")
+        if not isinstance(value, str) or not value.strip():
+            raise ValueError("asteroid_id must be a non-empty string.")
+    elif tool_name == "get_asteroid_details":
+        value = arguments.get("asteroid_id")
+        if not isinstance(value, str) or not value.strip():
+            raise ValueError("asteroid_id must be a non-empty string.")
+    elif tool_name == "get_upcoming_approaches":
+        days = arguments.get("days", 7)
+        if isinstance(days, bool) or not isinstance(days, int) or not 1 <= days <= 7:
+            raise ValueError("days must be an integer between 1 and 7.")
+    elif tool_name == "get_monitoring_status":
+        if arguments:
+            raise ValueError("get_monitoring_status does not accept arguments.")
 
 
 async def call_mcp_tool(
